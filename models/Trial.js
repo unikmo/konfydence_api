@@ -20,7 +20,6 @@ const TrialSchema = new Schema(
       type: String,
       required: true,
       unique: true,
-      index: true,
     },
     seats: {
       type: Number,
@@ -66,8 +65,6 @@ const TrialSchema = new Schema(
   { timestamps: true }
 );
 
-// Index for faster lookups
-TrialSchema.index({ uniqueCode: 1 });
 TrialSchema.index({ userId: 1 });
 TrialSchema.index({ status: 1 });
 

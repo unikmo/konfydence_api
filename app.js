@@ -10,6 +10,7 @@ const partnerRoutes = require('./routes/partners');
 const leadRoutes = require('./routes/leads');
 const contactRoutes = require('./routes/contact');
 const uploadRoutes = require('./routes/uploads');
+const { ensureUploadsRoot } = require('./utils/uploadsPaths');
 
 dotenv.config();
 
@@ -100,7 +101,7 @@ app.use(
 // JSON parser - applied to all other routes (EXCEPT webhook which uses raw body above)
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+app.use('/uploads', express.static(ensureUploadsRoot()));
 app.use('/public', express.static(path.join(process.cwd(), 'public')));
 
 app.get('/api/health', (req, res) => {

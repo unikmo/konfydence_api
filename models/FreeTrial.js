@@ -98,8 +98,6 @@ const FreeTrialSchema = new Schema(
   { timestamps: true }
 );
 
-// Index for faster lookups
-FreeTrialSchema.index({ uniqueCode: 1 });
 FreeTrialSchema.index({ userId: 1 });
 FreeTrialSchema.index({ status: 1 });
 

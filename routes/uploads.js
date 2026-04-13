@@ -1,12 +1,8 @@
 const express = require('express');
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+const { ensureUploadsRoot } = require('../utils/uploadsPaths');
 
-const uploadsDir = path.join(process.cwd(), 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
+const uploadsDir = ensureUploadsRoot();
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {

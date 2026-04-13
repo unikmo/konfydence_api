@@ -1,14 +1,11 @@
 const express = require('express');
 const multer = require('multer');
-const path = require('path');
 const fs = require('fs');
 const { authenticateToken } = require('../middleware/auth');
 const User = require('../models/User');
+const { ensureProfilesDir, resolveStoredUploadPath } = require('../utils/uploadsPaths');
 
-const uploadsDir = path.join(process.cwd(), 'uploads', 'profiles');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
+const uploadsDir = ensureProfilesDir();
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
@@ -61,8 +58,8 @@ router.post('/photo', authenticateToken, upload.single('photo'), async (req, res
 
     // Delete old profile photo if exists
     if (user.profilePhoto) {
-      const oldPhotoPath = path.join(process.cwd(), user.profilePhoto);
-      if (fs.existsSync(oldPhotoPath)) {
+      const oldPhotoPath = resolveStoredUploadPath(user.profilePhoto);
+      if (oldPhotoPath && fs.existsSync(oldPhotoPath)) {
         fs.unlinkSync(oldPhotoPath);
       }
     }
@@ -99,8 +96,8 @@ router.delete('/photo', authenticateToken, async (req, res) => {
     }
 
     if (user.profilePhoto) {
-      const photoPath = path.join(process.cwd(), user.profilePhoto);
-      if (fs.existsSync(photoPath)) {
+      const photoPath = resolveStoredUploadPath(user.profilePhoto);
+      if (photoPath && fs.existsSync(photoPath)) {
         fs.unlinkSync(photoPath);
       }
       user.profilePhoto = undefined;
