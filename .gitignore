@@ -23,3 +23,6 @@ Thumbs.db
 
 # Optional build output (e.g. if TypeScript is compiled)
 dist/
+
+# Vercel CLI
+.vercel
